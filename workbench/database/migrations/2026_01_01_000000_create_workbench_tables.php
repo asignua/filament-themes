@@ -5,16 +5,19 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Workbench\App\Models\User;
 
 return new class extends Migration
 {
     public function up(): void
     {
+        $uuid = User::usesUuidKeys();
+
         // `workbench:build` runs Testbench's own users migration first; the workbench owns this table.
         Schema::dropIfExists('users');
 
-        Schema::create('users', function (Blueprint $table): void {
-            $table->id();
+        Schema::create('users', function (Blueprint $table) use ($uuid): void {
+            $uuid ? $table->uuid('id')->primary() : $table->id();
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');

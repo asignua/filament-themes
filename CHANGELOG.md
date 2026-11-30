@@ -2,6 +2,10 @@
 
 All notable changes to `asignua/filament-themes` are documented here.
 
+## v1.1.1 - 2026-11-30
+
+- UUID / ULID keys: verified end to end. The test suite now also runs with a UUID user model (`FILAMENT_THEMES_TEST_USER_KEY=uuid`, an extra CI job); no code change was needed and existing installs need nothing. See "UUID / ULID keys" in the README.
+
 ## v1.1.0 - 2026-11-10
 
 - Requires Filament ^5.11.2; replaced deprecated Filament API calls: Requires Filament ^5.11.2; no deprecated Filament API is used (verified with phpstan-deprecation-rules).

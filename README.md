@@ -320,6 +320,10 @@ custom theme without a `HasLabel` shows its name headlined, and without a `descr
 The package ships [Laravel Boost](https://laravel.com/docs/boost) guidelines (`resources/boost/guidelines/core.blade.php`) so a
 coding agent wires it up correctly.
 
+## UUID / ULID keys
+
+The per-user choice is stored by the user's morph class and key (`subject_type`, `subject_id` = `string(64)`), so users with `HasUuids`, `HasUlids` or any other string key work exactly like integer ones. Nothing to configure and no migration.
+
 ## Testing
 
 ```bash
@@ -327,6 +331,12 @@ composer install
 vendor/bin/phpunit
 vendor/bin/phpstan analyse --memory-limit=1G
 vendor/bin/pint --test
+```
+
+The suite also runs with UUID user keys (the CI does both):
+
+```bash
+FILAMENT_THEMES_TEST_USER_KEY=uuid vendor/bin/phpunit
 ```
 
 Try it by hand with the workbench (a demo panel with products and orders in every theme):
