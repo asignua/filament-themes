@@ -24,7 +24,7 @@ No JavaScript to build, no Tailwind safelist: a theme is a set of **colour palet
 
 The theme picker: six built-in themes, each for light and dark mode:
 
-![The theme cards](https://raw.githubusercontent.com/asignua/filament-themes/v1.0.0/art/picker.jpg)
+![The Appearance page: six theme cards (Default, Nord, Dracula, Sunset, Ocean, Forest) and a primary colour picker](https://raw.githubusercontent.com/asignua/filament-themes/v1.0.0/art/picker.jpg)
 
 The same table in Nord, Sunset and Dracula (dark):
 
